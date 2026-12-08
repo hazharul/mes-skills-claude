@@ -81,9 +81,12 @@ def main():
         seen.add(sid)
         prev = old.get(sid)
         if prev is None and plugin == MON_PLUGIN:
-            prev = old.get(name)
-            if prev is not None:
-                renamed[name] = sid
+            # fiches d'avant le passage sur GitHub : skill personnel ou pack ismax
+            for old_id in (name, "ismax-skills-fr:" + name):
+                if old_id in old:
+                    prev = old[old_id]
+                    renamed[old_id] = sid
+                    break
         raw = desc[:400] + ("…" if len(desc) > 400 else "")
         if prev is not None:
             e = dict(prev)
@@ -94,7 +97,7 @@ def main():
             sc, reco = score(reports, name)
             e = dict(id=sid, title=name.replace("-", " ").capitalize(), cat="aclasser",
                      summary=(desc.split(". ")[0][:160] if desc else ""), command="/" + sid,
-                     source="github" if plugin == MON_PLUGIN else plugin, raw=raw, added=today,
+                     source={MON_PLUGIN: "github", "anthropic-skills": "compte-claude"}.get(plugin, plugin), raw=raw, added=today,
                      dupOf="", dupWhy="", secScore=sc, secReco=reco, github=True, aRelire=True)
         if e.get("secScore") is None:
             sc, reco = score(reports, name)
