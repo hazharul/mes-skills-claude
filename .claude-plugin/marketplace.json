@@ -1,0 +1,13 @@
+{
+  "name": "mes-skills-claude",
+  "owner": { "name": "hazharul" },
+  "metadata": { "description": "Mes skills Claude, installables sur n'importe quel PC" },
+  "plugins": [
+    {
+      "name": "mes-skills",
+      "source": "./",
+      "description": "Tous mes skills, Context7, Playwright et mes règles d'usage",
+      "version": "1.0.0"
+    }
+  ]
+}
