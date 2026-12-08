@@ -29,4 +29,6 @@ Après avoir installé un nouveau skill sur un PC, lance `scripts/publier-depuis
 
 ## Sources et licences
 
+Procédure complète en PDF : [docs/Procedure-mes-skills-Claude.pdf](docs/Procedure-mes-skills-Claude.pdf).
+
 Voir [THIRD_PARTY.md](THIRD_PARTY.md). Chaque skill est analysé avec SkillSpector (NVIDIA).
