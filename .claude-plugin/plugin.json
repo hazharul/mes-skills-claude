@@ -1,6 +1,6 @@
 {
   "name": "mes-skills",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Mes skills Claude : rédaction, recherche, marketing, code, sécurité, avec Context7, Playwright et règles d'usage chargées à chaque session.",
   "author": { "name": "hazharul" },
   "license": "MIT"

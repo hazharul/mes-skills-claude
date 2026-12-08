@@ -2,28 +2,31 @@
 
 Tous mes skills Claude Code dans un seul plugin, installable sur n'importe quel PC.
 
-Contenu : 91 skills (rédaction, recherche, marketing, code, sécurité, OmniRoute), les connecteurs Context7 et Playwright, et des règles d'usage chargées au début de chaque session.
+Contenu : environ 200 skills (rédaction, recherche, marketing, code, sécurité, pack ismax en français), les connecteurs Context7 et Playwright, des règles d'usage chargées au début de chaque session, et la liste de mes autres plugins (`plugins-externes.json`).
 
-## Installer sur un PC
+La page « Mes skills Claude » sur claude.ai est mise à jour chaque jour à partir de ce dépôt.
 
-Il faut [Claude Code](https://claude.com/claude-code) et Git. Dans un terminal (PowerShell sur Windows) :
+## Installer ou mettre à jour sur un PC Windows
+
+Il faut [Claude Code](https://claude.com/claude-code), Git et [Node.js](https://nodejs.org) (pour Playwright). Dans PowerShell :
+
+```
+irm https://raw.githubusercontent.com/hazharul/mes-skills-claude/main/scripts/installer-sur-ce-pc.ps1 -OutFile $env:TEMP\installer.ps1; powershell -ExecutionPolicy Bypass -File $env:TEMP\installer.ps1
+```
+
+Ou à la main :
 
 ```
 claude plugin marketplace add hazharul/mes-skills-claude
 claude plugin install mes-skills@mes-skills-claude
-claude plugin marketplace add ismax-ai/claude-code-skills-fr
-claude plugin install ismax-skills-fr@ismax
 ```
 
-Redémarre ensuite Claude. Playwright demande aussi [Node.js](https://nodejs.org).
+Redémarre ensuite Claude.
 
-## Mettre à jour
+## Envoyer les skills d'un PC sur GitHub
 
-```
-claude plugin marketplace update mes-skills-claude
-claude plugin update mes-skills@mes-skills-claude
-```
+Après avoir installé un nouveau skill sur un PC, lance `scripts/publier-depuis-mon-pc.ps1`. Il ajoute au dépôt les skills absents, écarte ceux qui semblent contenir un secret, et met à jour la liste des plugins. Le dépôt est public : relis la liste avant de confirmer.
 
 ## Sources et licences
 
-Voir [THIRD_PARTY.md](THIRD_PARTY.md). Chaque skill a été analysé avec SkillSpector (NVIDIA) avant d'être ajouté.
+Voir [THIRD_PARTY.md](THIRD_PARTY.md). Chaque skill est analysé avec SkillSpector (NVIDIA).

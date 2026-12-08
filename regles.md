@@ -11,3 +11,4 @@
 - **Chercher un nouveau skill** : `find-skills`, puis l'analyser avec SkillSpector avant toute installation.
 - **OmniRoute** : skills `cli-*`, `omni-*` et `config-codex-cli` seulement si l'utilisateur utilise OmniRoute.
 - **Configurer Claude Code dans un projet** : utilise `claude-automation-recommender`.
+- **Jamais** `--dangerously-skip-permissions` ni de boucle autonome sans validation de l'utilisateur.
